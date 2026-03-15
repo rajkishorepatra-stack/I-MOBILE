@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I-Mobile — Premium iPhone Store</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">
+      <span class="loader-i">i</span><span class="loader-mobile">Mobile</span>
+    </div>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <p class="loader-sub">Loading the future of mobile...</p>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-i">i</span><span class="brand-name">Mobile</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">iPhones</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon-btn" id="navSearch" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav-icon-btn nav-cart-btn" id="navCart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-close" id="searchClose">✕</button>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search iPhones..." autocomplete="off"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"     class="m-link">Home</a>
+    <a href="#products" class="m-link">iPhones</a>
+    <a href="#features" class="m-link">Features</a>
+    <a href="#compare"  class="m-link">Compare</a>
+    <a href="#reviews"  class="m-link">Reviews</a>
+  </div>
+
+  <!-- Cart Overlay + Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head">
+      <h3>Your Cart <span id="cartCount">(0)</span></h3>
+      <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="ce-icon">🛍️</div>
+        <p>Your cart is empty</p>
+        <a href="#products" class="btn-ghost-sm">Shop iPhones</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-subtotal">
+        <span>Subtotal</span><span id="cartTotal">$0</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout →</button>
+      <p class="cart-note">Free shipping · 1-year warranty included</p>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-noise"></div>
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="hero-glow g3"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-reveal>
+        <span class="dot-pulse"></span> New Collection 2025
+      </div>
+      <h1 class="hero-title" data-reveal data-delay="100">
+        <span class="ht-line">The Future</span>
+        <span class="ht-line italic">Is in Your</span>
+        <span class="ht-line">Hand.</span>
+      </h1>
+      <p class="hero-desc" data-reveal data-delay="200">
+        Discover the complete Apple iPhone lineup — from the powerful iPhone 16 to the elite iPhone 16 Pro Max. Unmatched performance, iconic design, delivered to your door.
+      </p>
+      <div class="hero-ctas" data-reveal data-delay="300">
+        <a href="#products" class="btn-primary">
+          Shop iPhones
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </a>
+        <a href="#compare" class="btn-outline">Compare Models</a>
+      </div>
+      <div class="hero-stats" data-reveal data-delay="400">
+        <div class="hs"><span class="hs-n">16+</span><span class="hs-l">Models</span></div>
+        <div class="hs-div"></div>
+        <div class="hs"><span class="hs-n">A18</span><span class="hs-l">Pro Chip</span></div>
+        <div class="hs-div"></div>
+        <div class="hs"><span class="hs-n">48MP</span><span class="hs-l">Camera</span></div>
+        <div class="hs-div"></div>
+        <div class="hs"><span class="hs-n">5★</span><span class="hs-l">Rated</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal data-delay="150">
+      <div class="hv-glow-ring r1"></div>
+      <div class="hv-glow-ring r2"></div>
+      <div class="hv-glow-ring r3"></div>
+      <div class="hero-phone-wrap">
+        <div class="iphone-model">
+          <div class="iph-side-l"></div>
+          <div class="iph-body">
+            <div class="iph-notch-area"><div class="iph-island"></div></div>
+            <div class="iph-screen">
+              <div class="iph-wallpaper"></div>
+              <div class="iph-time">9:41</div>
+              <div class="iph-app-grid">
+                <div class="iph-app a1"></div>
+                <div class="iph-app a2"></div>
+                <div class="iph-app a3"></div>
+                <div class="iph-app a4"></div>
+                <div class="iph-app a5"></div>
+                <div class="iph-app a6"></div>
+              </div>
+              <div class="iph-dock">
+                <div class="iph-dock-app d1"></div>
+                <div class="iph-dock-app d2"></div>
+                <div class="iph-dock-app d3"></div>
+                <div class="iph-dock-app d4"></div>
+              </div>
+            </div>
+          </div>
+          <div class="iph-side-r"></div>
+          <div class="iph-btn-vol v1"></div>
+          <div class="iph-btn-vol v2"></div>
+          <div class="iph-btn-mute"></div>
+          <div class="iph-btn-pow"></div>
+        </div>
+      </div>
+      <div class="hv-shadow"></div>
+      <div class="hv-badge hb1">iPhone 16 Pro</div>
+      <div class="hv-badge hb2">A18 Pro Chip ⚡</div>
+      <div class="hv-badge hb3">48MP Camera 📸</div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="tick">📱 iPhone 16 Pro Max — Titanium Frame</span>
+      <span class="tick">⚡ A18 Pro Chip — Desktop-class Performance</span>
+      <span class="tick">📸 48MP Fusion Camera System</span>
+      <span class="tick">🔋 Up to 33hrs Video Playback</span>
+      <span class="tick">🌊 IP68 Water Resistant</span>
+      <span class="tick">✨ Dynamic Island — Always On</span>
+      <span class="tick">🚀 Free Same-Day Shipping</span>
+      <span class="tick">🛡️ 2-Year I-Mobile Warranty</span>
+      <span class="tick">📱 iPhone 16 Pro Max — Titanium Frame</span>
+      <span class="tick">⚡ A18 Pro Chip — Desktop-class Performance</span>
+      <span class="tick">📸 48MP Fusion Camera System</span>
+      <span class="tick">🔋 Up to 33hrs Video Playback</span>
+      <span class="tick">🌊 IP68 Water Resistant</span>
+      <span class="tick">✨ Dynamic Island — Always On</span>
+      <span class="tick">🚀 Free Same-Day Shipping</span>
+      <span class="tick">🛡️ 2-Year I-Mobile Warranty</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-tag">Our Collection</div>
+        <h2 class="section-title">All iPhone <em>Models</em></h2>
+        <p class="section-sub">Every iPhone, every color, every storage. Find your perfect match.</p>
+      </div>
+
+      <div class="filter-bar" data-reveal data-delay="80">
+        <button class="f-btn active" data-filter="all">All Models</button>
+        <button class="f-btn" data-filter="pro">Pro Series</button>
+        <button class="f-btn" data-filter="standard">Standard</button>
+        <button class="f-btn" data-filter="plus">Plus Models</button>
+        <select class="sort-select" id="sortSelect">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+
+        <article class="product-card" data-category="pro" data-price="1199" data-name="iPhone 16 Pro Max" data-reveal data-delay="60">
+          <div class="pc-badge new">New</div>
+          <button class="pc-wish" data-id="1"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone titanium-dark">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-cosmos"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#8B7355" title="Natural Titanium"></span>
+              <span class="cc" style="--c:#3A3A3A" title="Black Titanium"></span>
+              <span class="cc" style="--c:#E5DDD4" title="White Titanium"></span>
+              <span class="cc" style="--c:#C4935A" title="Desert Titanium"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag promax">Pro Max</span><span class="pc-chip-tag">A18 Pro</span></div>
+            <h3>iPhone 16 Pro Max</h3>
+            <p>6.9" Super Retina XDR · 48MP · Titanium · 33hr battery</p>
+            <div class="pc-specs-row"><span>6.9"</span><span>48MP</span><span>4K@120</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="256" data-price="1199">256GB</button>
+              <button class="stor" data-stor="512" data-price="1399">512GB</button>
+              <button class="stor" data-stor="1024" data-price="1599">1TB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$1,199</span><span class="pc-mo">$49.95/mo</span></div>
+              <button class="add-btn" data-product="iPhone 16 Pro Max" data-price="1199" data-id="1">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="pro" data-price="999" data-name="iPhone 16 Pro" data-reveal data-delay="120">
+          <div class="pc-badge new">New</div>
+          <button class="pc-wish" data-id="2"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone titanium-light">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-aurora"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#8B7355" title="Natural Titanium"></span>
+              <span class="cc" style="--c:#3A3A3A" title="Black Titanium"></span>
+              <span class="cc" style="--c:#E5DDD4" title="White Titanium"></span>
+              <span class="cc" style="--c:#C4935A" title="Desert Titanium"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag pro">Pro</span><span class="pc-chip-tag">A18 Pro</span></div>
+            <h3>iPhone 16 Pro</h3>
+            <p>6.3" Super Retina XDR · 48MP · Titanium · 27hr battery</p>
+            <div class="pc-specs-row"><span>6.3"</span><span>48MP</span><span>4K@120</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="128" data-price="999">128GB</button>
+              <button class="stor" data-stor="256" data-price="1099">256GB</button>
+              <button class="stor" data-stor="512" data-price="1299">512GB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$999</span><span class="pc-mo">$41.62/mo</span></div>
+              <button class="add-btn" data-product="iPhone 16 Pro" data-price="999" data-id="2">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="plus" data-price="899" data-name="iPhone 16 Plus" data-reveal data-delay="180">
+          <div class="pc-badge new">New</div>
+          <button class="pc-wish" data-id="3"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone blue-frame">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-ocean"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#3A7BD5" title="Ultramarine"></span>
+              <span class="cc" style="--c:#1C1C1E" title="Black"></span>
+              <span class="cc" style="--c:#F5F5F7" title="White"></span>
+              <span class="cc" style="--c:#F5C3C2" title="Pink"></span>
+              <span class="cc" style="--c:#A8D5BA" title="Teal"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag plus">Plus</span><span class="pc-chip-tag">A18</span></div>
+            <h3>iPhone 16 Plus</h3>
+            <p>6.7" Super Retina XDR · 48MP · Aluminum · 27hr battery</p>
+            <div class="pc-specs-row"><span>6.7"</span><span>48MP</span><span>4K@60</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="128" data-price="899">128GB</button>
+              <button class="stor" data-stor="256" data-price="999">256GB</button>
+              <button class="stor" data-stor="512" data-price="1199">512GB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$899</span><span class="pc-mo">$37.45/mo</span></div>
+              <button class="add-btn" data-product="iPhone 16 Plus" data-price="899" data-id="3">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="standard" data-price="799" data-name="iPhone 16" data-reveal data-delay="240">
+          <div class="pc-badge new">New</div>
+          <button class="pc-wish" data-id="4"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone pink-frame">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-rose"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#F5C3C2" title="Pink"></span>
+              <span class="cc" style="--c:#3A7BD5" title="Ultramarine"></span>
+              <span class="cc" style="--c:#1C1C1E" title="Black"></span>
+              <span class="cc" style="--c:#F5F5F7" title="White"></span>
+              <span class="cc" style="--c:#A8D5BA" title="Teal"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag standard">Standard</span><span class="pc-chip-tag">A18</span></div>
+            <h3>iPhone 16</h3>
+            <p>6.1" Super Retina XDR · 48MP · Aluminum · 22hr battery</p>
+            <div class="pc-specs-row"><span>6.1"</span><span>48MP</span><span>4K@60</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="128" data-price="799">128GB</button>
+              <button class="stor" data-stor="256" data-price="899">256GB</button>
+              <button class="stor" data-stor="512" data-price="1099">512GB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$799</span><span class="pc-mo">$33.29/mo</span></div>
+              <button class="add-btn" data-product="iPhone 16" data-price="799" data-id="4">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="pro" data-price="1099" data-name="iPhone 15 Pro Max" data-reveal data-delay="300">
+          <button class="pc-wish" data-id="5"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone dark-frame">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-space"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#3A3A3A" title="Black Titanium"></span>
+              <span class="cc" style="--c:#8B7355" title="Natural Titanium"></span>
+              <span class="cc" style="--c:#5C7A5C" title="Green Titanium"></span>
+              <span class="cc" style="--c:#E5DDD4" title="White Titanium"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag promax">Pro Max</span><span class="pc-chip-tag">A17 Pro</span></div>
+            <h3>iPhone 15 Pro Max</h3>
+            <p>6.7" ProMotion · 48MP · Titanium · USB-C</p>
+            <div class="pc-specs-row"><span>6.7"</span><span>48MP</span><span>4K@60</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="256" data-price="1099">256GB</button>
+              <button class="stor" data-stor="512" data-price="1299">512GB</button>
+              <button class="stor" data-stor="1024" data-price="1499">1TB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$1,099</span><span class="pc-mo">$45.79/mo</span></div>
+              <button class="add-btn" data-product="iPhone 15 Pro Max" data-price="1099" data-id="5">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="standard" data-price="699" data-name="iPhone 15" data-reveal data-delay="360">
+          <div class="pc-badge sale">Sale</div>
+          <button class="pc-wish" data-id="6"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone green-frame">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-forest"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#A8D5BA" title="Green"></span>
+              <span class="cc" style="--c:#F5C3C2" title="Pink"></span>
+              <span class="cc" style="--c:#F5E6C8" title="Yellow"></span>
+              <span class="cc" style="--c:#1C1C1E" title="Black"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag standard">Standard</span><span class="pc-chip-tag">A16</span></div>
+            <h3>iPhone 15</h3>
+            <p>6.1" Super Retina · 48MP · Dynamic Island · USB-C</p>
+            <div class="pc-specs-row"><span>6.1"</span><span>48MP</span><span>4K@60</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="128" data-price="699">128GB</button>
+              <button class="stor" data-stor="256" data-price="799">256GB</button>
+              <button class="stor" data-stor="512" data-price="999">512GB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$699</span><span class="pc-mo">$29.12/mo</span></div>
+              <button class="add-btn" data-product="iPhone 15" data-price="699" data-id="6">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="pro" data-price="799" data-name="iPhone 14 Pro" data-reveal data-delay="420">
+          <div class="pc-badge sale">Sale</div>
+          <button class="pc-wish" data-id="7"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone purple-frame">
+              <div class="pci-island"></div>
+              <div class="pci-screen wp-violet"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#7B6EA8" title="Deep Purple"></span>
+              <span class="cc" style="--c:#F5E6C8" title="Gold"></span>
+              <span class="cc" style="--c:#C0C0C0" title="Silver"></span>
+              <span class="cc" style="--c:#1C1C1E" title="Space Black"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag pro">Pro</span><span class="pc-chip-tag">A16 Pro</span></div>
+            <h3>iPhone 14 Pro</h3>
+            <p>6.1" Always-On · 48MP · ProRAW · Dynamic Island</p>
+            <div class="pc-specs-row"><span>6.1"</span><span>48MP</span><span>ProRAW</span><span>5G</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="128" data-price="799">128GB</button>
+              <button class="stor" data-stor="256" data-price="899">256GB</button>
+              <button class="stor" data-stor="512" data-price="1099">512GB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$799</span><span class="pc-mo">$33.29/mo</span></div>
+              <button class="add-btn" data-product="iPhone 14 Pro" data-price="799" data-id="7">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="standard" data-price="429" data-name="iPhone SE" data-reveal data-delay="480">
+          <div class="pc-badge deal">Best Value</div>
+          <button class="pc-wish" data-id="8"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="pc-visual">
+            <div class="pc-iphone red-frame">
+              <div class="pci-notch-classic"></div>
+              <div class="pci-screen wp-red"></div>
+            </div>
+            <div class="pc-colors">
+              <span class="cc active" style="--c:#C0392B" title="(RED)"></span>
+              <span class="cc" style="--c:#1C1C1E" title="Midnight"></span>
+              <span class="cc" style="--c:#F5F5F7" title="Starlight"></span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <div class="pc-tags"><span class="pc-tag value">Best Value</span><span class="pc-chip-tag">A15</span></div>
+            <h3>iPhone SE (3rd Gen)</h3>
+            <p>4.7" Retina HD · 12MP · A15 Bionic · Touch ID</p>
+            <div class="pc-specs-row"><span>4.7"</span><span>12MP</span><span>5G</span><span>Touch ID</span></div>
+            <div class="stor-row">
+              <button class="stor active" data-stor="64" data-price="429">64GB</button>
+              <button class="stor" data-stor="128" data-price="479">128GB</button>
+              <button class="stor" data-stor="256" data-price="579">256GB</button>
+            </div>
+            <div class="pc-bottom">
+              <div><span class="pc-price">$429</span><span class="pc-mo">$17.87/mo</span></div>
+              <button class="add-btn" data-product="iPhone SE (3rd Gen)" data-price="429" data-id="8">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header centered" data-reveal>
+        <div class="section-tag">The I-Mobile Promise</div>
+        <h2 class="section-title">Why Shop <em>With Us</em></h2>
+        <p class="section-sub">Every iPhone we sell comes with our commitment to authenticity, excellence, and care.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card" data-reveal data-delay="60"><div class="fi">🔐</div><h3>100% Authentic</h3><p>Apple-certified genuine devices only. Zero counterfeits, ever.</p></div>
+        <div class="feat-card" data-reveal data-delay="120"><div class="fi">🚚</div><h3>Free Express Delivery</h3><p>Same-day dispatch for orders before 3pm. Tracked and insured.</p></div>
+        <div class="feat-card" data-reveal data-delay="180"><div class="fi">🛡️</div><h3>2-Year Warranty</h3><p>Extended I-Mobile warranty on top of Apple's standard coverage.</p></div>
+        <div class="feat-card" data-reveal data-delay="240"><div class="fi">💳</div><h3>0% Finance Plans</h3><p>Split into 24 months, zero interest. Own the best, pay your way.</p></div>
+        <div class="feat-card" data-reveal data-delay="300"><div class="fi">🔄</div><h3>30-Day Returns</h3><p>Not in love? Full refund within 30 days, no questions asked.</p></div>
+        <div class="feat-card" data-reveal data-delay="360"><div class="fi">🎧</div><h3>24/7 Expert Support</h3><p>Dedicated iPhone specialists via chat, call, or in-store visit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="compare-section" id="compare">
+    <div class="container">
+      <div class="section-header centered" data-reveal>
+        <div class="section-tag">Side by Side</div>
+        <h2 class="section-title">Compare <em>Models</em></h2>
+        <p class="section-sub">Find your perfect iPhone by comparing specs head-to-head.</p>
+      </div>
+      <div class="cmp-wrap" data-reveal data-delay="100">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Spec</th>
+              <th>iPhone SE</th>
+              <th>iPhone 16</th>
+              <th class="hl">iPhone 16 Pro</th>
+              <th>iPhone 16 Pro Max</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Display</td><td>4.7" Retina</td><td>6.1" OLED</td><td class="hl">6.3" ProMotion</td><td>6.9" ProMotion</td></tr>
+            <tr><td>Chip</td><td>A15 Bionic</td><td>A18</td><td class="hl">A18 Pro</td><td>A18 Pro</td></tr>
+            <tr><td>Main Cam</td><td>12MP</td><td>48MP</td><td class="hl">48MP Fusion</td><td>48MP Fusion</td></tr>
+            <tr><td>Telephoto</td><td>—</td><td>—</td><td class="hl">3× Optical</td><td>5× Optical</td></tr>
+            <tr><td>Video</td><td>4K@60fps</td><td>4K@60fps</td><td class="hl">4K@120fps</td><td>4K@120fps</td></tr>
+            <tr><td>Battery</td><td>15 hours</td><td>22 hours</td><td class="hl">27 hours</td><td>33 hours</td></tr>
+            <tr><td>Storage</td><td>Up to 256GB</td><td>Up to 512GB</td><td class="hl">Up to 512GB</td><td>Up to 1TB</td></tr>
+            <tr><td>Frame</td><td>Aluminum</td><td>Aluminum</td><td class="hl">Titanium</td><td>Titanium</td></tr>
+            <tr><td>Price from</td><td>$429</td><td>$799</td><td class="hl price-hl">$999</td><td>$1,199</td></tr>
+            <tr>
+              <td></td>
+              <td><button class="cmp-add-btn" data-product="iPhone SE (3rd Gen)" data-price="429" data-id="8">Add →</button></td>
+              <td><button class="cmp-add-btn" data-product="iPhone 16" data-price="799" data-id="4">Add →</button></td>
+              <td class="hl"><button class="cmp-add-btn featured" data-product="iPhone 16 Pro" data-price="999" data-id="2">Add →</button></td>
+              <td><button class="cmp-add-btn" data-product="iPhone 16 Pro Max" data-price="1199" data-id="1">Add →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-banner" data-reveal>
+    <div class="pb-glow"></div>
+    <div class="pb-content">
+      <div class="pb-tag">🔥 Limited Time Offer</div>
+      <h2>Trade In & Save<br>Up to <em>$800</em></h2>
+      <p>Bring any iPhone — get instant trade-in credit. No appointment needed.</p>
+      <a href="#products" class="btn-primary">Get Trade-In Value →</a>
+    </div>
+    <div class="pb-phones">
+      <div class="pbp p1"></div>
+      <div class="pbp p2"></div>
+      <div class="pbp p3"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header centered" data-reveal>
+        <div class="section-tag">Customer Stories</div>
+        <h2 class="section-title">Loved by <em>Thousands</em></h2>
+        <div class="rev-overall"><span class="ro-stars">★★★★★</span><span>4.9 / 5 · 2,841 reviews</span></div>
+      </div>
+    </div>
+    <div class="rev-track-wrap">
+      <div class="rev-track" id="revTrack">
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"Got my Pro Max same day. Packaging was incredible, phone came factory sealed. I-Mobile is the only place I'll buy from now on."</p><div class="rev-author"><div class="rev-av">JM</div><div><strong>James M.</strong><small>iPhone 16 Pro Max</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"The 0% finance made it easy. Got the 512GB model without breaking the bank. Support team was incredibly helpful choosing storage."</p><div class="rev-author"><div class="rev-av">SK</div><div><strong>Sarah K.</strong><small>iPhone 16 Plus</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"Traded my old 13 and saved $450 instantly on the new Pro. Process was seamless online. Highly recommend I-Mobile!"</p><div class="rev-author"><div class="rev-av">RP</div><div><strong>Raj P.</strong><small>iPhone 16 Pro</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"The compare feature helped me choose between Pro and Pro Max. Ended up with the Max and absolutely love it every day."</p><div class="rev-author"><div class="rev-av">LC</div><div><strong>Lisa C.</strong><small>iPhone 16 Pro Max</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★☆</div><p>"Arrived in 2 days perfectly packaged. The SE was ideal for my dad — simple, powerful, great value. Will return for my own upgrade."</p><div class="rev-author"><div class="rev-av">TW</div><div><strong>Tom W.</strong><small>iPhone SE</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"Warranty upgrade was worth every penny. Had a screen issue and they replaced it within 24 hours. Phenomenal after-sales service."</p><div class="rev-author"><div class="rev-av">AF</div><div><strong>Amara F.</strong><small>iPhone 15 Pro Max</small></div></div></div>
+        <!-- duplicates for loop -->
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"Got my Pro Max same day. Packaging was incredible, phone came factory sealed. I-Mobile is the only place I'll buy from now on."</p><div class="rev-author"><div class="rev-av">JM</div><div><strong>James M.</strong><small>iPhone 16 Pro Max</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"The 0% finance made it easy. Got the 512GB model without breaking the bank. Support team was incredibly helpful."</p><div class="rev-author"><div class="rev-av">SK</div><div><strong>Sarah K.</strong><small>iPhone 16 Plus</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"Traded my old 13 and saved $450 instantly. Process was seamless online. Highly recommend I-Mobile!"</p><div class="rev-author"><div class="rev-av">RP</div><div><strong>Raj P.</strong><small>iPhone 16 Pro</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"The compare feature helped me decide. Ended up with the Pro Max and love it every single day."</p><div class="rev-author"><div class="rev-av">LC</div><div><strong>Lisa C.</strong><small>iPhone 16 Pro Max</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★☆</div><p>"Arrived in 2 days perfectly packaged. The SE was ideal for my dad."</p><div class="rev-author"><div class="rev-av">TW</div><div><strong>Tom W.</strong><small>iPhone SE</small></div></div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><p>"Warranty was worth it. Screen issue resolved within 24 hours. Phenomenal service."</p><div class="rev-author"><div class="rev-av">AF</div><div><strong>Amara F.</strong><small>iPhone 15 Pro Max</small></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section" data-reveal>
+    <div class="container">
+      <div class="nl-card">
+        <div class="nl-left">
+          <div class="section-tag">Stay Updated</div>
+          <h2>Get Deals <em>First</em></h2>
+          <p>Exclusive pre-order access, flash sales & trade-in bonuses — sent to your inbox.</p>
+        </div>
+        <div class="nl-right">
+          <form class="nl-form" id="nlForm">
+            <input type="email" placeholder="your@email.com" required/>
+            <button type="submit" class="btn-primary">Subscribe</button>
+          </form>
+          <p class="nl-note">No spam. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="brand-i">i</span><span class="brand-name">Mobile</span></div>
+          <p>The premium destination for authentic iPhones. Every model, every color, every storage — delivered to your door.</p>
+          <div class="f-socials">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="X">𝕏</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="#products">iPhone 16 Pro Max</a></li>
+            <li><a href="#products">iPhone 16 Pro</a></li>
+            <li><a href="#products">iPhone 16 Plus</a></li>
+            <li><a href="#products">iPhone 16</a></li>
+            <li><a href="#products">iPhone 15 Series</a></li>
+            <li><a href="#products">iPhone SE</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Trade-In Program</a></li>
+            <li><a href="#">0% Finance</a></li>
+            <li><a href="#">Express Delivery</a></li>
+            <li><a href="#">Warranty Plans</a></li>
+            <li><a href="#">AppleCare+</a></li>
+            <li><a href="#">Repairs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Store Locator</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 I-Mobile. All rights reserved. Apple and iPhone are trademarks of Apple Inc.</p>
+        <div class="f-trust">
+          <span>🔒 Secure</span><span>💳 All Cards</span><span>📦 Free Shipping</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><span class="t-icon">✓</span><span id="toastMsg">Added to cart!</span></div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="checkout-modal" id="checkoutModal">
+    <button class="modal-close-btn" id="modalClose">✕</button>
+    <div class="cm-header"><h3>Complete Your Order</h3><p>Secure checkout · I-Mobile encrypted</p></div>
+    <form class="cm-form" id="checkoutForm" novalidate>
+      <div class="cm-row">
+        <div class="cm-field"><label>First Name</label><input type="text" placeholder="John" required/></div>
+        <div class="cm-field"><label>Last Name</label><input type="text" placeholder="Smith" required/></div>
+      </div>
+      <div class="cm-field"><label>Email</label><input type="email" placeholder="john@email.com" required/></div>
+      <div class="cm-field"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000" required/></div>
+      <div class="cm-field"><label>Delivery Address</label><input type="text" placeholder="123 Main St, New York, NY 10001" required/></div>
+      <div class="cm-row">
+        <div class="cm-field" style="flex:2"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumInput" required/></div>
+        <div class="cm-field"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5" required/></div>
+        <div class="cm-field"><label>CVV</label><input type="text" placeholder="123" maxlength="3" required/></div>
+      </div>
+      <div class="cm-order-summary" id="cmSummary"></div>
+      <button type="submit" class="cm-pay-btn" id="cmPayBtn">
+        <span id="cmPayText">Pay Now — <span id="cmTotal">$0</span></span>
+        <span id="cmLoader" hidden>Processing order...</span>
+      </button>
+    </form>
+    <div class="cm-success" id="cmSuccess" hidden>
+      <div class="cms-icon">✓</div>
+      <h3>Order Confirmed! 🎉</h3>
+      <p>Your iPhone is on its way. A confirmation has been sent to your email. Thank you for choosing I-Mobile!</p>
+      <button class="btn-primary" id="cmSuccessClose">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
